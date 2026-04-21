@@ -1,0 +1,39 @@
+{
+  "name": "iduara-flow-backend",
+  "version": "1.0.0",
+  "description": "Iduara Flow ERP Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build-frontend": "cd .. && npm run build",
+    "build-exe": "npm run build-frontend && pkg server.js --targets node20-win-x64 --output ../dist/IduaraFlow.exe --compress GZip",
+    "build-exe-only": "pkg server.js --targets node20-win-x64 --output ../dist/IduaraFlow.exe --compress GZip"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.6.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.2.0",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": [
+      "database.db",
+      "../dist/**/*"
+    ],
+    "scripts": [
+      "server.js",
+      "src/**/*.js"
+    ]
+  }
+}
